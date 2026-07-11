@@ -1,5 +1,12 @@
+venv/
+__pycache__/
 *.pyc
-*.db
-*.pdf
-*.xlsx
-static/uploads/Screenshot_1.png
+
+employee.db
+
+employees.pdf
+employees.xlsx
+
+static/uploads/
+
+.vscode/
