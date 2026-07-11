@@ -1,0 +1,589 @@
+{% extends "base.html" %}
+
+{% block title %}Leave Management{% endblock %}
+
+
+{% block content %}
+
+
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+
+    <h2>
+        📝 Leave Management
+    </h2>
+
+
+
+    <a href="{{ url_for('dashboard') }}"
+       class="btn btn-secondary">
+
+        <i class="bi bi-arrow-left"></i>
+        Back to Dashboard
+
+    </a>
+
+
+</div>
+
+
+
+
+
+
+
+
+<!-- Apply Leave Form -->
+
+
+<div class="card shadow mb-4">
+
+
+<div class="card-header bg-primary text-white">
+
+
+    <i class="bi bi-file-earmark-plus"></i>
+
+    Create Leave Request
+
+
+</div>
+
+
+
+
+
+<div class="card-body">
+
+
+
+<form method="POST">
+
+
+
+<div class="row">
+
+
+
+
+
+<div class="col-md-4 mb-3">
+
+
+<label class="form-label">
+
+Employee
+
+</label>
+
+
+<select name="employee_id"
+        class="form-select"
+        required>
+
+
+{% for employee in employees %}
+
+
+<option value="{{ employee[0] }}">
+
+{{ employee[1] }}
+
+</option>
+
+
+{% endfor %}
+
+
+</select>
+
+
+
+</div>
+
+
+
+
+
+
+
+<div class="col-md-4 mb-3">
+
+
+<label class="form-label">
+
+Leave Type
+
+</label>
+
+
+
+<select name="leave_type"
+        class="form-select">
+
+
+
+<option value="Casual Leave">
+
+Casual Leave
+
+</option>
+
+
+
+<option value="Sick Leave">
+
+Sick Leave
+
+</option>
+
+
+
+<option value="Emergency Leave">
+
+Emergency Leave
+
+</option>
+
+
+
+</select>
+
+
+
+</div>
+
+
+
+
+
+
+
+<div class="col-md-2 mb-3">
+
+
+<label class="form-label">
+
+From Date
+
+</label>
+
+
+
+<input type="date"
+       name="from_date"
+       class="form-control"
+       required>
+
+
+</div>
+
+
+
+
+
+
+<div class="col-md-2 mb-3">
+
+
+<label class="form-label">
+
+To Date
+
+</label>
+
+
+
+<input type="date"
+       name="to_date"
+       class="form-control"
+       required>
+
+
+</div>
+
+
+
+</div>
+
+
+
+
+
+
+
+
+<div class="mb-3">
+
+
+<label class="form-label">
+
+Reason
+
+</label>
+
+
+<textarea name="reason"
+          class="form-control"
+          rows="3"
+          placeholder="Enter leave reason..."
+          required></textarea>
+
+
+</div>
+
+
+
+
+
+
+
+<button class="btn btn-success">
+
+
+<i class="bi bi-send"></i>
+
+Submit Request
+
+
+</button>
+
+
+
+
+</form>
+
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<!-- Leave Records -->
+
+
+<div class="card shadow">
+
+
+
+<div class="card-header bg-dark text-white">
+
+
+<i class="bi bi-clock-history"></i>
+
+Leave Requests
+
+
+</div>
+
+
+
+
+
+
+<div class="card-body">
+
+
+
+<table class="table table-hover align-middle">
+
+
+
+<thead class="table-primary">
+
+
+<tr>
+
+
+<th>ID</th>
+
+<th>Employee</th>
+
+<th>Type</th>
+
+<th>From</th>
+
+<th>To</th>
+
+<th>Reason</th>
+
+<th>Status</th>
+
+<th>Action</th>
+
+
+</tr>
+
+
+</thead>
+
+
+
+
+
+
+<tbody>
+
+
+
+
+{% if leave_records %}
+
+
+
+
+{% for leave in leave_records %}
+
+
+
+
+<tr>
+
+
+
+<td>
+
+{{ leave[0] }}
+
+</td>
+
+
+
+
+
+<td>
+
+<i class="bi bi-person-circle"></i>
+
+{{ leave[1] }}
+
+</td>
+
+
+
+
+
+<td>
+
+{{ leave[2] }}
+
+</td>
+
+
+
+
+
+<td>
+
+{{ leave[3] }}
+
+</td>
+
+
+
+
+
+<td>
+
+{{ leave[4] }}
+
+</td>
+
+
+
+
+
+<td>
+
+{{ leave[5] }}
+
+</td>
+
+
+
+
+
+<td>
+
+
+
+{% if leave[6] == "Approved" %}
+
+
+
+<span class="badge bg-success">
+
+<i class="bi bi-check-circle"></i>
+
+Approved
+
+</span>
+
+
+
+
+{% elif leave[6] == "Rejected" %}
+
+
+
+<span class="badge bg-danger">
+
+<i class="bi bi-x-circle"></i>
+
+Rejected
+
+</span>
+
+
+
+
+{% else %}
+
+
+
+<span class="badge bg-warning text-dark">
+
+<i class="bi bi-hourglass-split"></i>
+
+Pending
+
+</span>
+
+
+
+
+{% endif %}
+
+
+
+</td>
+
+
+
+
+
+
+
+<td>
+
+
+
+{% if leave[6] == "Pending" %}
+
+
+
+<a href="{{ url_for('approve_leave', id=leave[0]) }}"
+   class="btn btn-success btn-sm mb-1"
+   onclick="return confirm('Approve this leave?')">
+
+
+<i class="bi bi-check-lg"></i>
+
+Approve
+
+
+</a>
+
+
+
+
+
+
+<a href="{{ url_for('reject_leave', id=leave[0]) }}"
+   class="btn btn-danger btn-sm mb-1"
+   onclick="return confirm('Reject this leave?')">
+
+
+<i class="bi bi-x-lg"></i>
+
+Reject
+
+
+</a>
+
+
+
+{% else %}
+
+
+<span class="text-muted">
+
+Completed
+
+</span>
+
+
+{% endif %}
+
+
+
+
+</td>
+
+
+
+</tr>
+
+
+
+
+
+{% endfor %}
+
+
+
+
+
+{% else %}
+
+
+
+<tr>
+
+
+<td colspan="8"
+class="text-center text-muted">
+
+
+No leave requests found.
+
+
+</td>
+
+
+</tr>
+
+
+
+{% endif %}
+
+
+
+
+</tbody>
+
+
+
+</table>
+
+
+
+</div>
+
+
+</div>
+
+
+
+
+{% endblock %}

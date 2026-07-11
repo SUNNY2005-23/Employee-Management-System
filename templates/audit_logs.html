@@ -1,0 +1,209 @@
+{% extends "base.html" %}
+
+{% block title %}Audit Logs{% endblock %}
+
+
+{% block content %}
+
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+
+    <h2>
+        🛡️ Security Audit Logs
+    </h2>
+
+
+
+    <a href="{{ url_for('dashboard') }}"
+       class="btn btn-secondary">
+
+        <i class="bi bi-arrow-left"></i>
+        Back to Dashboard
+
+    </a>
+
+
+</div>
+
+
+
+
+
+<div class="card shadow">
+
+
+    <div class="card-header bg-danger text-white">
+
+        <i class="bi bi-shield-lock"></i>
+
+        System Activity Records
+
+    </div>
+
+
+
+
+    <div class="card-body">
+
+
+        <table class="table table-striped table-hover align-middle">
+
+
+            <thead class="table-dark">
+
+
+                <tr>
+
+                    <th>ID</th>
+
+                    <th>User</th>
+
+                    <th>Action</th>
+
+                    <th>Details</th>
+
+                    <th>Time</th>
+
+
+                </tr>
+
+
+            </thead>
+
+
+
+
+
+            <tbody>
+
+
+            {% if logs %}
+
+
+                {% for log in logs %}
+
+
+                <tr>
+
+
+                    <td>
+                        {{ log[0] }}
+                    </td>
+
+
+
+                    <td>
+
+                        <i class="bi bi-person-circle"></i>
+
+                        {{ log[1] }}
+
+                    </td>
+
+
+
+
+                    <td>
+
+
+                        {% if "LOGIN" in log[2] %}
+
+                            <span class="badge bg-success">
+                                {{ log[2] }}
+                            </span>
+
+
+                        {% elif "FAILED" in log[2] %}
+
+                            <span class="badge bg-danger">
+                                {{ log[2] }}
+                            </span>
+
+
+                        {% elif "DELETE" in log[2] %}
+
+                            <span class="badge bg-danger">
+                                {{ log[2] }}
+                            </span>
+
+
+                        {% elif "CHANGE" in log[2] %}
+
+                            <span class="badge bg-warning text-dark">
+                                {{ log[2] }}
+                            </span>
+
+
+                        {% else %}
+
+                            <span class="badge bg-primary">
+                                {{ log[2] }}
+                            </span>
+
+
+                        {% endif %}
+
+
+                    </td>
+
+
+
+
+                    <td>
+                        {{ log[3] }}
+                    </td>
+
+
+
+
+                    <td>
+                        {{ log[4] }}
+                    </td>
+
+
+
+                </tr>
+
+
+                {% endfor %}
+
+
+
+            {% else %}
+
+
+                <tr>
+
+
+                    <td colspan="5"
+                        class="text-center text-muted">
+
+
+                        No audit records found.
+
+
+                    </td>
+
+
+                </tr>
+
+
+            {% endif %}
+
+
+
+            </tbody>
+
+
+        </table>
+
+
+    </div>
+
+
+</div>
+
+
+
+{% endblock %}

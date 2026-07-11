@@ -1,0 +1,209 @@
+{% extends "base.html" %}
+
+{% block title %}Login{% endblock %}
+
+
+{% block content %}
+
+
+<div class="row justify-content-center">
+
+
+<div class="col-md-5">
+
+
+<div class="card shadow-lg border-0 mt-5">
+
+
+<div class="card-header bg-primary text-white text-center">
+
+
+<h3>
+
+<i class="bi bi-building"></i>
+
+Employee Management System
+
+</h3>
+
+
+<p class="mb-0">
+Secure HR Portal
+</p>
+
+
+</div>
+
+
+
+
+
+<div class="card-body p-4">
+
+
+
+<form method="POST">
+
+
+
+<div class="mb-3">
+
+
+<label class="form-label">
+
+<i class="bi bi-person"></i>
+
+Username
+
+</label>
+
+
+<input type="text"
+name="username"
+class="form-control"
+placeholder="Enter username"
+required>
+
+
+</div>
+
+
+
+
+
+<div class="mb-3">
+
+
+<label class="form-label">
+
+<i class="bi bi-lock"></i>
+
+Password
+
+</label>
+
+
+
+<div class="input-group">
+
+
+<input type="password"
+id="password"
+name="password"
+class="form-control"
+placeholder="Enter password"
+required>
+
+
+<button type="button"
+class="btn btn-outline-secondary"
+onclick="showPassword()">
+
+
+<i class="bi bi-eye"
+id="eye"></i>
+
+
+</button>
+
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+<button class="btn btn-primary w-100">
+
+
+<i class="bi bi-box-arrow-in-right"></i>
+
+Login
+
+
+</button>
+
+
+
+</form>
+
+
+
+</div>
+
+
+
+
+<div class="card-footer text-center text-muted">
+
+
+<i class="bi bi-shield-check"></i>
+
+Authorized Access Only
+
+
+</div>
+
+
+
+</div>
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+<script>
+
+
+function showPassword(){
+
+
+let password =
+document.getElementById("password");
+
+
+let eye =
+document.getElementById("eye");
+
+
+
+if(password.type === "password"){
+
+
+password.type="text";
+
+eye.className="bi bi-eye-slash";
+
+
+}
+
+else{
+
+
+password.type="password";
+
+eye.className="bi bi-eye";
+
+
+}
+
+
+}
+
+
+
+</script>
+
+
+
+{% endblock %}

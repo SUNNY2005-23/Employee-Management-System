@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Employee</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 450px;
+            margin: 50px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px #ccc;
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+        }
+
+        label {
+            font-weight: bold;
+            display: block;
+            margin-top: 15px;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 25px;
+            padding: 12px;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+
+        .back {
+            display: block;
+            text-align: center;
+            margin-top: 15px;
+            text-decoration: none;
+            color: #007bff;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Add Employee</h2>
+
+    <form method="POST" enctype="multipart/form-data">
+
+        <label>Name</label>
+        <input
+            type="text"
+            name="name"
+            required
+        >
+
+        <label>Email</label>
+        <input
+            type="email"
+            name="email"
+        >
+
+        <label>Phone</label>
+        <input
+            type="text"
+            name="phone"
+        >
+
+        <label>Department</label>
+        <input
+            type="text"
+            name="department"
+        >
+
+        <label>Designation</label>
+        <input
+            type="text"
+            name="designation"
+        >
+
+        <label>Salary</label>
+        <input
+            type="number"
+            name="salary"
+            step="0.01"
+        >
+
+        <label>Passport Size Photo</label>
+        <input
+            type="file"
+            name="photo"
+            accept=".jpg,.jpeg,.png"
+            required
+        >
+
+        <button type="submit">
+            Add Employee
+        </button>
+
+    </form>
+
+    <a class="back" href="/dashboard">
+        Back to Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>
